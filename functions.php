@@ -176,3 +176,65 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
 
+
+/* =============================================================
+ * ITNW WOODBINE — CUSTOM ADDITIONS
+ * (everything below this line was added for the case-study page)
+ * ============================================================= */
+
+/**
+ * Enqueue Google Fonts (Montserrat).
+ *
+ * Weights match the design tokens: 400, 500, 700, 800, 900.
+ * display=swap prevents invisible text while the font loads
+ * (better for performance / Core Web Vitals).
+ */
+function itnw_enqueue_fonts() {
+	wp_enqueue_style(
+		'itnw-google-fonts',
+		'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&display=swap',
+		array(),
+		null // Google Fonts URLs are versioned upstream; no ?ver needed.
+	);
+}
+add_action( 'wp_enqueue_scripts', 'itnw_enqueue_fonts' );
+
+/**
+ * Cache-bust the main stylesheet using its file modified time.
+ *
+ * _s enqueues style.css with the hard-coded _S_VERSION. This filter
+ * swaps that for filemtime() so the browser always loads the freshest
+ * compiled CSS after each save/deploy — no manual version bumps.
+ *
+ * Targets the handle _s uses for the main stylesheet:
+ * 'itnw-woodbine-style'.
+ */
+function itnw_version_stylesheet( $src, $handle ) {
+	if ( 'itnw-woodbine-style' === $handle ) {
+		$path = get_stylesheet_directory() . '/style.css';
+		if ( file_exists( $path ) ) {
+			$src = add_query_arg( 'ver', filemtime( $path ), $src );
+		}
+	}
+	return $src;
+}
+add_filter( 'style_loader_src', 'itnw_version_stylesheet', 10, 2 );
+
+/**
+ * ACF: save and load field-group JSON inside the theme's /acf-json
+ * folder. This makes the field group portable — ACF writes JSON
+ * here and auto-loads it on any install, so activating the theme
+ * brings the fields with it (no manual rebuild on deploy).
+ *
+ * Wrapped so the theme works fine even if ACF isn't active.
+ */
+function itnw_acf_json_save_point( $path ) {
+	return get_stylesheet_directory() . '/acf-json';
+}
+add_filter( 'acf/settings/save_json', 'itnw_acf_json_save_point' );
+
+function itnw_acf_json_load_point( $paths ) {
+	$paths[] = get_stylesheet_directory() . '/acf-json';
+	return $paths;
+}
+add_filter( 'acf/settings/load_json', 'itnw_acf_json_load_point' );
