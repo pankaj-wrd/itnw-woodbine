@@ -1,0 +1,244 @@
+/* =============================================================
+ *  Case Study — Header / Navigation
+ *  sass/components/case-study/_header.scss
+ *
+ *  Overrides the _s default .main-navigation styles and builds
+ *  the TechTheorem header: logo left, nav right, accessible
+ *  CAPABILITIES dropdown, CONTACT button, mobile hamburger.
+ * ============================================================= */
+
+.site-header {
+	background: $bg-page;
+	width: 100%;
+
+	&__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		max-width: $content-width;
+		margin: 0 auto;
+		padding: $space-3 $space-3;          // mobile gutter
+		gap: $space-3;
+
+		@media (min-width: $bp-lg) {
+			padding: $space-4 $content-gutter; // desktop gutter (~137px)
+		}
+	}
+}
+
+/* Branding / logo
+--------------------------------------------- */
+.site-branding {
+	flex: 0 0 auto;
+	line-height: 0;
+
+	&__link {
+		display: inline-block;
+	}
+
+	&__logo {
+		display: block;
+		width: 200px;          // mobile
+		height: auto;
+
+		@media (min-width: $bp-lg) {
+			width: 320px;      // desktop (figma logo ~520 in a 1445 frame; scaled)
+		}
+	}
+}
+
+/* Primary navigation
+--------------------------------------------- */
+.main-navigation {
+	// Reset _s defaults that conflict with our flex layout.
+	width: auto;
+
+	.nav-menu {
+		display: none;             // hidden on mobile until toggled
+		list-style: none;
+		margin: 0;
+		padding: 0;
+
+		@media (min-width: $bp-lg) {
+			display: flex;
+			align-items: center;
+			gap: $space-5;         // space between nav items
+		}
+	}
+
+	// Mobile: when toggled open, show as a stacked panel.
+	&.is-open .nav-menu {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: $space-2;
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 100%;
+		background: $bg-page;
+		padding: $space-3;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+		z-index: $z-dropdown;
+	}
+
+	.menu-item {
+		position: relative;
+		margin: 0;
+	}
+
+	// Top-level links + the dropdown button share one look.
+	.menu-item > a,
+	.dropdown-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: $space-1;
+		font-family: $font-primary;
+		font-weight: $fw-extrabold;
+		font-size: $fs-nav;
+		letter-spacing: $ls-nav;
+		text-transform: uppercase;
+		color: $color-ink;
+		text-decoration: none;
+		background: none;
+		border: 0;
+		padding: 0;
+		cursor: pointer;
+		transition: color $transition-fast;
+
+		&:hover,
+		&:focus-visible {
+			color: $color-red;
+		}
+	}
+
+	// Keep a clear visible focus ring for keyboard users (a11y).
+	.menu-item > a:focus-visible,
+	.dropdown-toggle:focus-visible {
+		outline: 2px solid $color-red;
+		outline-offset: 4px;
+	}
+}
+
+/* CAPABILITIES dropdown
+--------------------------------------------- */
+.dropdown-toggle {
+	&__icon {
+		width: 0;
+		height: 0;
+		border-left: 4px solid transparent;
+		border-right: 4px solid transparent;
+		border-top: 5px solid currentColor;   // little chevron
+		transition: transform $transition-fast;
+	}
+
+	&[aria-expanded="true"] &__icon {
+		transform: rotate(180deg);
+	}
+}
+
+.sub-menu {
+	list-style: none;
+	margin: $space-1 0 0;
+	padding: $space-1 0;
+	min-width: 200px;
+	background: $bg-page;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+	border-radius: $btn-radius;
+
+	// On desktop, float it under the toggle.
+	@media (min-width: $bp-lg) {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		z-index: $z-dropdown;
+	}
+
+	// [hidden] handles show/hide; this is a safety net.
+	&[hidden] {
+		display: none;
+	}
+
+	.menu-item > a {
+		display: block;
+		padding: $space-1 $space-3;
+		text-transform: none;          // submenu items in normal case
+		font-weight: $fw-medium;
+		letter-spacing: 0;
+	}
+}
+
+/* CONTACT button
+--------------------------------------------- */
+.menu-item--cta {
+	.btn--primary {
+		text-transform: uppercase;
+	}
+}
+
+.main-navigation .btn {
+	display: inline-block;
+	font-family: $font-primary;
+	font-weight: $fw-extrabold;
+	font-size: $fs-nav;
+	letter-spacing: $ls-nav;
+	line-height: 1;
+	text-decoration: none;
+	border: 0;
+	border-radius: $btn-radius;
+	padding: $btn-padding-y $btn-padding-x;
+	cursor: pointer;
+	transition: background-color $transition-fast, color $transition-fast;
+
+	&.btn--primary {
+		background: $color-red;
+		color: $color-white;
+
+		&:hover,
+		&:focus-visible {
+			background: $color-red-hover;
+			color: $color-white;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $color-ink;
+			outline-offset: 3px;
+		}
+	}
+}
+/* Mobile hamburger toggle
+--------------------------------------------- */
+.menu-toggle {
+	display: inline-flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	width: 44px;               // 44px = accessible tap target
+	height: 44px;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	padding: 10px;
+
+	@media (min-width: $bp-lg) {
+		display: none;         // hidden on desktop
+	}
+
+	&__bar,
+	&__bar::before,
+	&__bar::after {
+		content: "";
+		display: block;
+		width: 100%;
+		height: 2px;
+		background: $color-ink;
+		transition: transform $transition-fast;
+	}
+
+	&__bar {
+		position: relative;
+
+		&::before { position: absolute; top: -7px; left: 0; }
+		&::after  { position: absolute; top: 7px;  left: 0; }
+	}
+}

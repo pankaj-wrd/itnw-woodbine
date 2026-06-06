@@ -1,0 +1,111 @@
+/* =============================================================
+ *  Case Study — The Challenge
+ *  sass/components/case-study/_challenge.scss
+ *
+ *  Two columns: text on the left, a grey panel on the right
+ *  holding the four website mockups in a staggered arrangement.
+ *  Uses the wider section gutter (not the header/hero gutter).
+ * ============================================================= */
+
+.cs-challenge {
+	background: $bg-page;
+	padding: $space-10 0;
+
+	&__inner {
+		display: flex;
+		flex-direction: column;          // stack on mobile
+		gap: $space-6;
+		max-width: $wide-content-width;
+		margin: 0 auto;
+		padding: 0 $space-4;             // mobile gutter
+
+		@media (min-width: $bp-lg) {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: $space-8;
+			padding: 0 $section-gutter;  // wider section gutter (~40px)
+		}
+	}
+}
+
+/* Left column: heading + body
+--------------------------------------------- */
+.cs-challenge__text {
+	@media (min-width: $bp-lg) {
+		flex: 0 0 32%;
+		max-width: 32%;
+	}
+}
+
+.cs-challenge__title {
+	font-family: $font-primary;
+	font-weight: $fw-black;
+	font-size: $fs-section;
+	line-height: $lh-section;
+	letter-spacing: $ls-section;
+	color: $text-heading;
+	margin: 0;
+
+	// last word renders red (set in the template via this span)
+	&-accent {
+		color: $color-red;
+	}
+}
+
+.cs-challenge__body {
+	font-family: $font-primary;
+	font-weight: $fw-regular;
+	font-size: $fs-body;
+	line-height: $lh-body;
+	color: $text-body;
+
+	p {
+		margin: 0 0 $space-3;
+
+		&:last-child { margin-bottom: 0; }
+	}
+}
+
+/* Right column: grey panel with mockups
+--------------------------------------------- */
+.cs-challenge__gallery {
+	background: $bg-panel;            // #F0F2F3
+	padding: $space-5;
+	border-radius: 4px;
+
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: $space-4;
+
+	@media (min-width: $bp-lg) {
+		flex: 1 1 auto;
+		grid-template-columns: repeat(2, 1fr);
+		gap: $space-5;
+		align-items: start;
+	}
+}
+
+.cs-mockup {
+	margin: 0;
+	line-height: 0;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+		border-radius: 2px;
+	}
+
+	/*
+	 * Staggered arrangement to echo the figma layout.
+	 * These offsets are approximate — tune in the overlay pass.
+	 * VERIFY: each mockup's real size/position from figma.
+	 */
+	@media (min-width: $bp-lg) {
+		&--1 { margin-top: 0; }
+		&--2 { margin-top: $space-6; }   // top-right sits lower
+		&--3 { margin-top: -$space-4; }  // bottom-left pulls up
+		&--4 { margin-top: $space-2; }
+	}
+}
