@@ -2,12 +2,14 @@
  *  Case Study — Header / Navigation
  *  sass/components/case-study/_header.scss
  *
- *  Overrides the _s default .main-navigation styles and builds
- *  the TechTheorem header: logo left, nav right, accessible
- *  CAPABILITIES dropdown, CONTACT button, mobile hamburger.
+ *  Mobile-first: base rules target phones; min-width queries
+ *  enhance for desktop. Builds the TechTheorem header — logo
+ *  left, nav right, accessible CAPABILITIES dropdown, CONTACT
+ *  button, mobile hamburger.
  * ============================================================= */
 
 .site-header {
+	position: relative;             // anchor for the absolute mobile menu
 	background: $bg-page;
 	width: 100%;
 
@@ -15,13 +17,13 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		max-width: $content-width;
+		max-width: 1171px;
 		margin: 0 auto;
-		padding: $space-3 $space-3;          // mobile gutter
+		padding: 16px 20px;             // mobile
 		gap: $space-3;
 
 		@media (min-width: $bp-lg) {
-			padding: $space-4 $content-gutter; // desktop gutter (~137px)
+			padding: 30px 24px;         // desktop
 		}
 	}
 }
@@ -38,11 +40,11 @@
 
 	&__logo {
 		display: block;
-		width: 200px;          // mobile
+		width: 300px;                   // mobile
 		height: auto;
 
 		@media (min-width: $bp-lg) {
-			width: 320px;      // desktop (figma logo ~520 in a 1445 frame; scaled)
+			width: 520px;               // desktop (figma logo width)
 		}
 	}
 }
@@ -50,11 +52,10 @@
 /* Primary navigation
 --------------------------------------------- */
 .main-navigation {
-	// Reset _s defaults that conflict with our flex layout.
 	width: auto;
 
 	.nav-menu {
-		display: none;             // hidden on mobile until toggled
+		display: none;                  // hidden on mobile until toggled
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -62,24 +63,33 @@
 		@media (min-width: $bp-lg) {
 			display: flex;
 			align-items: center;
-			gap: $space-5;         // space between nav items
+			gap: 49px;                  // space between nav items
 		}
 	}
 
-	// Mobile: when toggled open, show as a stacked panel.
+	// Mobile: when toggled open, drop a stacked panel directly under
+	// the header (anchored to .site-header, which is position:relative).
 	&.is-open .nav-menu {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: $space-2;
+		gap: $space-3;
 		position: absolute;
 		left: 0;
 		right: 0;
 		top: 100%;
 		background: $bg-page;
-		padding: $space-3;
+		padding: $space-3 20px;
 		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 		z-index: $z-dropdown;
+
+		@media (min-width: $bp-lg) {
+			position: static;           // reset on desktop (normal flex row)
+		}
+	}
+
+	&.is-open .menu-item {
+		width: 100%;
 	}
 
 	.menu-item {
@@ -88,7 +98,7 @@
 	}
 
 	// Top-level links + the dropdown button share one look.
-	.menu-item > a,
+	.menu-item:not(.menu-item--cta) > a,
 	.dropdown-toggle {
 		display: inline-flex;
 		align-items: center;
@@ -112,8 +122,8 @@
 		}
 	}
 
-	// Keep a clear visible focus ring for keyboard users (a11y).
-	.menu-item > a:focus-visible,
+	// Visible focus ring for keyboard users (a11y).
+	.menu-item:not(.menu-item--cta) > a:focus-visible,
 	.dropdown-toggle:focus-visible {
 		outline: 2px solid $color-red;
 		outline-offset: 4px;
@@ -140,17 +150,22 @@
 .sub-menu {
 	list-style: none;
 	margin: $space-1 0 0;
-	padding: $space-1 0;
-	min-width: 200px;
+	padding: $space-1 0 $space-1 $space-3;  // mobile: inline, indented
+	min-width: 0;
 	background: $bg-page;
-	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 	border-radius: $btn-radius;
 
-	// On desktop, float it under the toggle.
+	// Mobile = inline (static). Desktop = floating dropdown.
+	position: static;
+	box-shadow: none;
+
 	@media (min-width: $bp-lg) {
 		position: absolute;
 		top: 100%;
 		left: 0;
+		min-width: 200px;
+		padding: $space-1 0;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 		z-index: $z-dropdown;
 	}
 
@@ -179,14 +194,15 @@
 .main-navigation .btn {
 	display: inline-block;
 	font-family: $font-primary;
-	font-weight: $fw-extrabold;
-	font-size: $fs-nav;
-	letter-spacing: $ls-nav;
+	font-weight: $fw-extrabold;      // 800 (figma)
+	font-size: $fs-nav;              // 16px (figma)
+	letter-spacing: $ls-nav;         // 0.52px (figma)
 	line-height: 1;
+	text-transform: uppercase;
 	text-decoration: none;
 	border: 0;
-	border-radius: $btn-radius;
-	padding: $btn-padding-y $btn-padding-x;
+	border-radius: 4px;
+	padding: 6px 10px;               // figma padding
 	cursor: pointer;
 	transition: background-color $transition-fast, color $transition-fast;
 
@@ -206,6 +222,7 @@
 		}
 	}
 }
+
 /* Mobile hamburger toggle
 --------------------------------------------- */
 .menu-toggle {

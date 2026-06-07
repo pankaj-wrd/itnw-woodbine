@@ -146,12 +146,18 @@ function itnw_woodbine_scripts() {
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
+	wp_enqueue_script( 'itnw-dropdown', get_template_directory_uri() . '/js/itnw-dropdown.js', array(), _S_VERSION, true );
+	wp_enqueue_script( 'itnw-nav-toggle', get_template_directory_uri() . '/js/itnw-nav-toggle.js', array(), _S_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'itnw_woodbine_scripts' );
 
 /**
  * Implement the Custom Header feature.
  */
+
+require get_template_directory() . '/inc/class-itnw-nav-walker.php';
+
+
 require get_template_directory() . '/inc/custom-header.php';
 
 /**

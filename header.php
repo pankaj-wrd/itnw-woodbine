@@ -27,8 +27,7 @@
 	<?php
 	/*
 	 * Skip link — lets keyboard / screen-reader users jump straight to the
-	 * main content, bypassing the nav. _s ships this; we keep it because
-	 * accessibility is a core requirement of the brief.
+	 * main content, bypassing the nav.
 	 */
 	?>
 	<a class="skip-link screen-reader-text" href="#primary">
@@ -42,8 +41,8 @@
 			/*
 			 * SITE BRANDING / LOGO
 			 * Direct SVG reference for pixel-perfect control of the chevron
-			 * and pipe. Links to home. The <img> alt carries the brand name
-			 * for screen readers; aria-label on the link reinforces it.
+			 * and pipe. The <img> alt carries the brand name for screen
+			 * readers; aria-label on the link reinforces it.
 			 */
 			?>
 			<div class="site-branding">
@@ -61,9 +60,12 @@
 			<?php
 			/*
 			 * PRIMARY NAVIGATION
-			 * <nav> is a landmark; aria-label distinguishes it from any other
-			 * nav on the page. The hamburger button is for mobile and exposes
-			 * its state with aria-expanded (toggled by _s's navigation.js).
+			 * Editable in Appearance > Menus (assign a menu to the "Primary"
+			 * location). The custom ITNW_Nav_Walker renders an item that has
+			 * children as an accessible <button> dropdown, and an item with
+			 * the CSS class "cta" as the red CONTACT button. Keyboard /
+			 * screen-reader behaviour is handled by itnw-dropdown.js and
+			 * itnw-nav-toggle.js.
 			 */
 			?>
 			<nav id="site-navigation"
@@ -77,63 +79,20 @@
 					<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'itnw-woodbine' ); ?></span>
 				</button>
 
-				<ul id="primary-menu" class="nav-menu">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'menu-1',
+						'container'      => false,
+						'menu_id'        => 'primary-menu',
+						'menu_class'     => 'nav-menu',
+						'depth'          => 2,
+						'walker'         => new ITNW_Nav_Walker(),
+						'fallback_cb'    => false,
+					)
+				);
+				?>
 
-					<li class="menu-item">
-						<a href="<?php echo esc_url( home_url( '/work/' ) ); ?>">
-							<?php esc_html_e( 'Work', 'itnw-woodbine' ); ?>
-						</a>
-					</li>
-
-					<?php
-					/*
-					 * CAPABILITIES dropdown.
-					 * The toggle is a real <button> (not a link) because it
-					 * performs an action (open/close), not navigation. ARIA:
-					 *  - aria-haspopup="true"  : tells AT a submenu exists
-					 *  - aria-expanded         : reflects open/closed state
-					 *  - aria-controls         : points to the submenu id
-					 * Keyboard behaviour (Enter/Space toggle, Esc close,
-					 * click-outside close) is handled in itnw-dropdown.js.
-					 */
-					?>
-					<li class="menu-item menu-item--has-dropdown">
-						<button type="button"
-						        class="dropdown-toggle"
-						        aria-haspopup="true"
-						        aria-expanded="false"
-						        aria-controls="capabilities-submenu">
-							<?php esc_html_e( 'Capabilities', 'itnw-woodbine' ); ?>
-							<span class="dropdown-toggle__icon" aria-hidden="true"></span>
-						</button>
-
-						<ul id="capabilities-submenu" class="sub-menu" hidden>
-							<li class="menu-item">
-								<a href="#"><?php esc_html_e( 'Service A', 'itnw-woodbine' ); ?></a>
-							</li>
-							<li class="menu-item">
-								<a href="#"><?php esc_html_e( 'Service B', 'itnw-woodbine' ); ?></a>
-							</li>
-							<li class="menu-item">
-								<a href="#"><?php esc_html_e( 'Service C', 'itnw-woodbine' ); ?></a>
-							</li>
-						</ul>
-					</li>
-
-					<li class="menu-item">
-						<a href="<?php echo esc_url( home_url( '/insights/' ) ); ?>">
-							<?php esc_html_e( 'Insights', 'itnw-woodbine' ); ?>
-						</a>
-					</li>
-
-					<li class="menu-item menu-item--cta">
-						<a class="btn btn--primary"
-						   href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">
-							<?php esc_html_e( 'Contact', 'itnw-woodbine' ); ?>
-						</a>
-					</li>
-
-				</ul><!-- #primary-menu -->
 			</nav><!-- #site-navigation -->
 
 		</div><!-- .site-header__inner -->

@@ -55,16 +55,14 @@ $heading_first = implode( ' ', $heading_parts );
 <main id="primary" class="site-main case-study">
 
 	<?php /* ---------- HERO ---------- */ ?>
-	<section class="cs-hero" aria-labelledby="cs-hero-title">
+	<section class="cs-hero" aria-labelledby="cs-hero-title"<?php if ( $hero_image ) : ?> style="--cs-hero-bg: url('<?php echo esc_url( $hero_image ); ?>');"<?php endif; ?>>
 
-		<?php /* Striped "back to work" bar. Stripes are decorative (CSS). */ ?>
+		<?php /* "Back to Work" floats over the background image. */ ?>
 		<div class="cs-hero__topbar">
-			<span class="cs-stripes cs-stripes--left" aria-hidden="true"></span>
 			<a class="cs-back" href="<?php echo esc_url( home_url( '/work/' ) ); ?>">
 				<span class="cs-back__arrow" aria-hidden="true"></span>
 				<?php esc_html_e( 'Back to Work', 'itnw-woodbine' ); ?>
 			</a>
-			<span class="cs-stripes cs-stripes--right" aria-hidden="true"></span>
 		</div>
 
 		<div class="cs-hero__inner">
@@ -102,20 +100,14 @@ $heading_first = implode( ' ', $heading_parts );
 				<?php endif; ?>
 			</div><!-- .cs-hero__content -->
 
+			<?php /* Mobile-only image fallback (hidden on desktop; background covers it). */ ?>
 			<?php if ( $hero_image ) : ?>
-				<div class="cs-hero__media">
-					<img class="cs-hero__image"
-					     src="<?php echo esc_url( $hero_image ); ?>"
-					     alt="<?php esc_attr_e( 'Jockey racing on a horse', 'itnw-woodbine' ); ?>" />
-				</div>
+				<img class="cs-hero__image"
+				     src="<?php echo esc_url( $hero_image ); ?>"
+				     alt="<?php esc_attr_e( 'Jockey racing on a horse', 'itnw-woodbine' ); ?>" />
 			<?php endif; ?>
 
 		</div><!-- .cs-hero__inner -->
-
-		<?php /* Lower striped bar (decorative). */ ?>
-		<div class="cs-hero__bottombar">
-			<span class="cs-stripes cs-stripes--vertical" aria-hidden="true"></span>
-		</div>
 
 	</section><!-- .cs-hero -->
 

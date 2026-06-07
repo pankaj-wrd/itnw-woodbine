@@ -2,18 +2,22 @@
  *  Case Study — The Challenge
  *  sass/components/case-study/_challenge.scss
  *
- *  Two columns: text on the left, a grey panel on the right
- *  holding the four website mockups in a staggered arrangement.
- *  Uses the wider section gutter (not the header/hero gutter).
+ *  Mobile-first: base = single column (text, then stacked
+ *  mockups). Desktop (min-width) = two columns with the grey
+ *  mockup panel; each gallery row is bottom-aligned.
  * ============================================================= */
 
 .cs-challenge {
 	background: $bg-page;
-	padding: $space-10 0;
+	padding: $space-8 0;                // mobile
+
+	@media (min-width: $bp-lg) {
+		padding: $space-10 0;           // desktop
+	}
 
 	&__inner {
 		display: flex;
-		flex-direction: column;          // stack on mobile
+		flex-direction: column;          // mobile: stacked
 		gap: $space-6;
 		max-width: $wide-content-width;
 		margin: 0 auto;
@@ -23,7 +27,7 @@
 			flex-direction: row;
 			align-items: flex-start;
 			gap: $space-8;
-			padding: 0 $section-gutter;  // wider section gutter (~40px)
+			padding: 0 $section-gutter;  // wider section gutter
 		}
 	}
 }
@@ -40,13 +44,17 @@
 .cs-challenge__title {
 	font-family: $font-primary;
 	font-weight: $fw-black;
-	font-size: $fs-section;
+	font-size: 26px;                     // mobile
 	line-height: $lh-section;
 	letter-spacing: $ls-section;
 	color: $text-heading;
 	margin: 0;
 
-	// last word renders red (set in the template via this span)
+	@media (min-width: $bp-lg) {
+		font-size: $fs-section;          // 30px desktop
+	}
+
+	// last word renders red (set in template via this span)
 	&-accent {
 		color: $color-red;
 	}
@@ -54,8 +62,8 @@
 
 .cs-challenge__body {
 	font-family: $font-primary;
-	font-weight: $fw-regular;
-	font-size: $fs-body;
+	font-weight: $fw-medium;
+	font-size: 18px;
 	line-height: $lh-body;
 	color: $text-body;
 
@@ -69,19 +77,20 @@
 /* Right column: grey panel with mockups
 --------------------------------------------- */
 .cs-challenge__gallery {
-	background: $bg-panel;            // #F0F2F3
-	padding: $space-5;
+	background: $bg-panel;
 	border-radius: 4px;
+	padding: 24px;                       // mobile
 
 	display: grid;
-	grid-template-columns: 1fr;
-	gap: $space-4;
+	grid-template-columns: 1fr;          // mobile: single column
+	gap: $space-3;
 
 	@media (min-width: $bp-lg) {
 		flex: 1 1 auto;
-		grid-template-columns: repeat(2, 1fr);
-		gap: $space-5;
-		align-items: start;
+		padding: 45px 90px;              // desktop
+		grid-template-columns: 1.4fr 1fr; // wide left, narrow right
+		gap: 14px 22px;
+		align-items: end;                // bottom-align each row
 	}
 }
 
@@ -97,15 +106,14 @@
 		border-radius: 2px;
 	}
 
-	/*
-	 * Staggered arrangement to echo the figma layout.
-	 * These offsets are approximate — tune in the overlay pass.
-	 * VERIFY: each mockup's real size/position from figma.
-	 */
+	// Desktop: mockup 3 is narrower and right-aligned in its cell.
+	// (Mobile: full width, default.)
 	@media (min-width: $bp-lg) {
-		&--1 { margin-top: 0; }
-		&--2 { margin-top: $space-6; }   // top-right sits lower
-		&--3 { margin-top: -$space-4; }  // bottom-left pulls up
-		&--4 { margin-top: $space-2; }
+		&--3 {
+			display: flex;
+			justify-content: flex-end;
+
+			img { width: 90%; }
+		}
 	}
 }

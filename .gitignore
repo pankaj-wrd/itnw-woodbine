@@ -3,3 +3,5 @@ node_modules/
 *.log
 .sass-cache/
 vendor/
+*.css.map
+*.zip

@@ -2,8 +2,6 @@
 //  ITNW Woodbine — Design Tokens
 //  Single source of truth for colours, type, spacing, etc.
 //  Values normalised from Figma (see specs.txt).
-//  Lines marked // VERIFY are eyeballed/assumed — confirm
-//  against a Figma PNG overlay (PerfectPixel) during polish.
 //
 //  Goes in: sass/abstracts/_tokens.scss
 //  Import it FIRST in sass/style.scss (before other partials):
@@ -14,10 +12,10 @@
 // -------------------------------------------------------------
 //  COLOURS
 // -------------------------------------------------------------
-$color-red:        #FA4321;   // primary — buttons, stripes, accents
-$color-red-hover:  #E03A1A;   // VERIFY — darkened ~6% for hover/active
+$color-red:        #FA4321;   // primary — buttons, accents, divider
+$color-red-hover:  #E03A1A;   // darkened ~6% for hover/active
 $color-ink:        #0A0A27;   // headings, body, nav text
-$color-grey:       #6B6B73;   // VERIFY — muted text (role, captions)
+$color-grey:       #6B6B73;   // muted text (role, captions)
 $color-panel:      #F0F2F3;   // mockup placeholder panel background
 $color-white:      #FFFFFF;
 $color-black:      #000000;
@@ -51,14 +49,13 @@ $fs-h1:        39px;   // "A Legacy Reinvented"
 $fs-section:   30px;   // "The Challenge"
 $fs-body:      16px;   // paragraphs
 $fs-name:      18px;   // "Andrew Fuss"
-$fs-role:      16px;   // VERIFY — role looks smaller/lighter than name
 $fs-nav:       16px;   // nav links + CONTACT
 $fs-back:      18px;   // "BACK TO WORK"
 
 // Line heights
 $lh-h1:        48px;   // 39 -> 48  (~1.23)
 $lh-section:   31px;   // 30 -> 31  (tight, big bold heading)
-$lh-body:      1.5;    // VERIFY — Figma showed 100% (too tight); 1.5 = readable + a11y
+$lh-body:      1.5;    // readable body leading (also better for a11y)
 $lh-tight:     1.1;
 
 // Letter spacing
@@ -89,41 +86,25 @@ $space-12:  96px;
 // -------------------------------------------------------------
 //  LAYOUT
 //  NOTE: the design uses TWO different gutters on purpose.
-//  Header/hero sit in a narrower 137px gutter (1170 content);
+//  Header/hero sit in a narrower gutter (1170 content);
 //  "The Challenge" runs wider with a ~40px gutter.
 // -------------------------------------------------------------
-$frame-width:        1445px;  // Figma canvas reference only
-$content-width:      1170px;  // header/hero max content (1445 - 137*2)
-$content-gutter:     137px;   // VERIFY — header/hero side padding (desktop)
-$section-gutter:     40px;    // VERIFY — "The Challenge" side padding (desktop)
-$wide-content-width: 1366px;  // VERIFY — wide section inner width (1445 - 40*2)
+$section-gutter:     40px;    // "The Challenge" side padding (desktop)
+$wide-content-width: 1366px;  // wide section inner width (1445 - 40*2)
 
 
 // -------------------------------------------------------------
 //  COMPONENT TOKENS
 // -------------------------------------------------------------
 // Buttons
-$btn-radius:        4px;     // VERIFY — click CONTACT button for exact radius
-$btn-padding-y:     14px;    // VERIFY
-$btn-padding-x:     28px;    // VERIFY
-
-// Avatar (Andrew)
-$avatar-size:       48px;    // VERIFY — measure avatar diameter
+$btn-radius:        4px;
 
 // Hero white card
-$card-radius:       0px;     // VERIFY — card corner radius (looks square)
-$card-shadow:       0 4px 40px 8px rgba(0, 0, 0, 0.07);  // from Figma ✅
-$card-pad-left:     $space-10;  // ~80px inner left padding (Figma ~194; normalise) // VERIFY
+$card-shadow:       0 4px 40px 8px rgba(0, 0, 0, 0.07);  // from Figma
 
 // Divider (red line under heading)
-$divider-width:     40px;    // VERIFY
-$divider-height:    3px;     // VERIFY
+$divider-height:    3px;
 $divider-color:     $color-red;
-
-// Diagonal stripe bars (built in CSS, not exported)
-$stripe-color:      $color-red;
-$stripe-width:      20px;    // VERIFY — stripe band thickness
-$stripe-angle:      -45deg;
 
 
 // -------------------------------------------------------------
